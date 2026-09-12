@@ -1,4 +1,4 @@
-# Workstation setup and continuation
+# Workstation setup and fresh training
 
 This is a fresh source snapshot, with one selected checkpoint for resuming training. It excludes experiment histories, TensorBoard logs, videos, old exports, IDE settings and compiled controller builds. Robot assets and runtime source are retained because task registration imports multiple robot definitions. Upstream code/license notices remain.
 
@@ -21,7 +21,20 @@ python -m unittest discover -s tests
 
 Run commands from the clone root using `python -m scripts.train` so an unrelated installed `src` package cannot be selected.
 
-## Resume the 4500 walking checkpoint
+## Start walking from scratch (selected plan)
+
+Start with the revised clearance/drag/height rewards from iteration zero. Checkpoint 4500 remains a comparison baseline; it is not loaded by this command. Starting fresh is a clean comparison, not a guarantee of better convergence. Once walking passes evaluation, resume the NEW walking checkpoint into Carry, then Height and Deep; do not restart weights at each stage.
+
+```bash
+python -m scripts.train Unitree-G1-23Dof-Duet-Stability-Walk \
+  --env.scene.num-envs 4096 --agent.logger tensorboard \
+  --agent.run-name walk_litter_scratch \
+  --agent.resume False --agent.max-iterations 10000
+```
+
+This uses 0.75 m nominal height, a 0.10 m foot-clearance target, low-swing drag cost and height-tracking weight 3.0. Evaluate backward walking, height consistency and foot clearance before promoting to Carry.
+
+## Optional alternative: resume the 4500 walking checkpoint
 
 ```bash
 mkdir -p logs/rsl_rl/DUET_G1_23dof_stability/imported_walk4500
@@ -43,4 +56,4 @@ No policy ONNX is installed in this snapshot. Export the selected trained checkp
 
 ## Validation of this snapshot
 
-Four CPU regression tests and finite-observation/reward/symmetry smoke checks for all eight flat/rough stage variants passed. The installed walking ONNX passed all 19 deployment-contract checks after command-limit correction. The rough heightfield checks emitted MuJoCo CCD-iteration warnings even at 500 iterations: treat rough-terrain contact accuracy/performance as unresolved and inspect it before a long rough run. These short checks do not establish gait quality. The flat walking continuation is the immediate training target.
+Four CPU regression tests and finite-observation/reward/symmetry smoke checks for all eight flat/rough stage variants passed. The installed walking ONNX passed all 19 deployment-contract checks after command-limit correction. The rough heightfield checks emitted MuJoCo CCD-iteration warnings even at 500 iterations: treat rough-terrain contact accuracy/performance as unresolved and inspect it before a long rough run. These short checks do not establish gait quality. The fresh flat walking run is the immediate training target.
