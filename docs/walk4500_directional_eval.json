@@ -1,0 +1,32 @@
+{
+  "0": {
+    "mean_height_m": 0.7507967352867126,
+    "mean_vx_m_s": -8.654394150653388e-06,
+    "mean_feet_height_difference_m": 1.0714264135458507e-05,
+    "resets": 0
+  },
+  "0.3": {
+    "mean_height_m": 0.7911251783370972,
+    "mean_vx_m_s": 0.2776009440422058,
+    "mean_feet_height_difference_m": 0.005451906006783247,
+    "resets": 0
+  },
+  "-0.2": {
+    "mean_height_m": 0.766002893447876,
+    "mean_vx_m_s": -0.1405024528503418,
+    "mean_feet_height_difference_m": 0.0054887873120605946,
+    "resets": 0
+  },
+  "-0.3": {
+    "mean_height_m": 0.7632473707199097,
+    "mean_vx_m_s": -0.23881804943084717,
+    "mean_feet_height_difference_m": 0.006430855952203274,
+    "resets": 0
+  },
+  "-0.5": {
+    "mean_height_m": 0.7585107088088989,
+    "mean_vx_m_s": -0.4140339493751526,
+    "mean_feet_height_difference_m": 0.008072735741734505,
+    "resets": 0
+  }
+}

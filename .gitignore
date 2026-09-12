@@ -1,0 +1,13 @@
+logs/
+wandb/
+outputs/
+__pycache__/
+*.py[cod]
+*.egg-info/
+**/build/
+.vscode/
+.idea/
+*.onnx*
+*.pt
+!transfer/stability_walk_4500/model_4500.pt
+MUJOCO_LOG.TXT
