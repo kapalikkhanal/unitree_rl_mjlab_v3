@@ -1,13 +1,56 @@
-logs/
-wandb/
-outputs/
+# Python, editor and local environment files
 __pycache__/
 *.py[cod]
 *.egg-info/
-**/build/
-.vscode/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
 .idea/
-*.onnx*
-*.pt
-!transfer/stability_walk_4500/model_4500.pt
+.vscode/
+.env
+.env.*
+!.env.example
+*.bak
+*.swp
+.DS_Store
+
+# Training outputs, local exports and experiment archives
+/logs/
+/wandb/
+/outputs/
+/exports/
+/keep/
+/medias/
+/documents/
+/checkpoints/
+events.out.tfevents.*
 MUJOCO_LOG.TXT
+*.pt
+*.pth
+*.onnx
+*.onnx.data
+*.bundle
+
+# The single approved reference checkpoint in the clean release
+!transfer/stability_walk_4500/model_4500.pt
+
+# Local videos, presentations and archive files
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.pptx
+*.zip
+*.tar
+*.tar.gz
+
+# Generated build output (retain required bundled runtime libraries and meshes)
+**/build/
+**/CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+
+# Optional motion dataset
+src/assets/motions/g1/dance1_subject2.npz
